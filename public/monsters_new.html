@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>モンスター新規登録</title>
+</head>
+<body>
+  <h2>モンスターの新規登録</h2>
+  <form action="/monsters" method="POST">
+    <label for="name">モンスター名:</label><br>
+    <input type="text" name="name" required><br>
+    <label for="species">種族:</label><br>
+    <input type="text" name="species" required><br>
+    <label for="weakness">弱点属性:</label><br>
+    <input type="text" name="weakness" required><br>
+    <label for="habitat">主な生息地:</label><br>
+    <input type="text" name="habitat" required><br>
+    <label for="status">討伐状況:</label><br>
+    <input type="text" name="status" value="未討伐" required><br><br>
+    <input type="submit" value="登録">
+  </form>
+  <br>
+  <a href="/monsters">モンスター一覧に戻る</a>
+</body>
+</html>

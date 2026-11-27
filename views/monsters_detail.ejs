@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>モンスター名</td><td><%= data.name %></td></tr>
+    <tr><td>種族</td><td><%= data.species %></td></tr>
+    <tr><td>弱点属性</td><td><%= data.weakness %></td></tr>
+    <tr><td>主な生息地</td><td><%= data.habitat %></td></tr>
+    <tr><td>討伐状況</td><td><%= data.status %></td></tr>
+  </table>
+  <br>
+  <a href="/monsters/edit/<%= id %>">編集</a> |
+  <a href="/monsters/delete/<%= id %>">削除</a> |
+  <a href="/monsters">モンスター一覧に戻る</a>
+</body>
+</html>

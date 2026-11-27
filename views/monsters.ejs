@@ -1,0 +1,25 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>モンハンワイルズ モンスター一覧</title>
+</head>
+<body>
+  <h2>モンハンワイルズ モンスター一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>モンスター名</th><th>種族</th><th>討伐状況</th></tr>
+    <% let number = 0 %>
+    <% for(let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><a href="/monsters/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.species %></td>
+        <td><%= row.status %></td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <br>
+  <a href="/monsters/create">新規追加</a>
+</body>
+</html>

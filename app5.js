@@ -1,8 +1,11 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
@@ -22,6 +25,72 @@ let station2 = [
   { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
+
+let monsters = [
+  { id: 1, name: "チャタカブラ", species: "両生種", weakness: "雷", habitat: "隔ての砂原", status: "討伐済" },
+  { id: 2, name: "ドシャグマ", species: "牙獣種", weakness: "火", habitat: "隔ての砂原", status: "討伐済" },
+  { id: 3, name: "バーラハーラ", species: "海竜種", weakness: "雷", habitat: "隔ての砂原", status: "討伐済" },
+  { id: 4, name: "レ・ダウ", species: "飛竜種", weakness: "氷", habitat: "隔ての砂原", status: "討伐済" },
+  { id: 5, name: "ラバラ・バリナ", species: "鋏角種", weakness: "火", habitat: "緋の森", status: "討伐済" },
+  { id: 6, name: "ウズ・トゥナ", species: "海竜種", weakness: "雷", habitat: "緋の森", status: "未討伐" },
+  { id: 7, name: "ププロポル", species: "獣竜種", weakness: "水", habitat: "油涌き谷", status: "未討伐" },
+  { id: 8, name: "アルシュベルド", species: "飛竜種", weakness: "龍", habitat: "隔ての砂原", status: "未討伐" }
+];
+
+// 一覧表示 (Read)
+app.get("/monsters", (req, res) => {
+  res.render('monsters', { data: monsters });
+});
+
+// 新規登録画面の表示 (Createフォーム) ※必ず :number より前に記述する
+app.get("/monsters/create", (req, res) => {
+  res.redirect('/public/monsters_new.html');
+});
+
+// 詳細表示 (Read)
+app.get("/monsters/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = monsters[number];
+  res.render('monsters_detail', { id: number, data: detail });
+});
+
+// 新規登録処理 (Create)
+app.post("/monsters", (req, res) => {
+  const id = monsters.length + 1;
+  const name = req.body.name;
+  const species = req.body.species;
+  const weakness = req.body.weakness;
+  const habitat = req.body.habitat;
+  const status = req.body.status;
+  monsters.push({ id: id, name: name, species: species, weakness: weakness, habitat: habitat, status: status });
+  console.log(monsters);
+  res.redirect('/monsters');
+});
+
+// 編集画面の表示 (Updateフォーム)
+app.get("/monsters/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = monsters[number];
+  res.render('monsters_edit', { id: number, data: detail });
+});
+
+// 更新処理 (Update)
+app.post("/monsters/update/:number", (req, res) => {
+  const number = req.params.number;
+  monsters[number].name = req.body.name;
+  monsters[number].species = req.body.species;
+  monsters[number].weakness = req.body.weakness;
+  monsters[number].habitat = req.body.habitat;
+  monsters[number].status = req.body.status;
+  console.log(monsters);
+  res.redirect('/monsters');
+});
+
+// 削除処理 (Delete)
+app.get("/monsters/delete/:number", (req, res) => {
+  monsters.splice(req.params.number, 1);
+  res.redirect('/monsters');
+});
 
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
