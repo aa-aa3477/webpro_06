@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>駅の追加</title>
+</head>
+<body>
+  <h2>駅の新規登録</h2>
+
+  <form action="/keiyo2_add_data" method="GET">
+    <label>駅コード：</label>
+    <input type="text" name="code" required>
+    <br>
+
+    <label>駅名：</label>
+    <input type="text" name="name" required>
+    <br>
+
+    <label>乗り換え線：</label>
+    <input type="text" name="change">
+    <br>
+
+    <label>乗降客数：</label>
+    <input type="number" name="passengers" required>
+    <br>
+
+    <label>東京駅からの距離：</label>
+    <input type="number" step="any" name="distance" required>
+    <br>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <a href="/keiyo2">駅一覧に戻る</a>
+</body>
+</html>
