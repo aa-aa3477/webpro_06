@@ -1,0 +1,44 @@
+# レポート作業
+
+### タスクリスト
+
+- [ ] 全体構想・実装の作業
+  - [x] 京葉線システム以外に開発する3つの対象システムの決定（モンハンワイルズ，スプラ3，モンスト） :thinking:
+  - [x] 3システム間で統一するリソース名・ページ遷移ルールの決定 :thinking:
+  - [ ] モンハンワイルズ モンスター一覧の実装・動作確認（`"use strict";` の記述確認） :computer:
+  - [ ] スプラ3 武器一覧の実装・動作確認（`"use strict";` の記述確認） :computer:
+  - [ ] モンスト 破壊の星墓 クエスト一覧の実装・動作確認（`"use strict";` の記述確認） :computer:
+- [ ] 開発者向けドキュメントの作業（計3システム分作成）
+  - [x] 対象とするシステムの決定 :thinking:
+  - [ ] データ構造の決定 :thinking:
+  - [ ] ページ構造の検討 :thinking:
+  - [ ] ページ遷移の検討 :thinking:
+  - [ ] HTTPメソッドとリソース名の決定
+  - [ ] ページ遷移図の作成 :writing_hand:
+  - [ ] ページ構造の決定
+  - [ ] ドキュメントの構成の検討 :thinking:
+  - [ ] 概要 :writing_hand:
+  - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
+  - [ ] データ構造 :writing_hand:
+  - [ ] リソース名ごとの機能の詳細 :writing_hand:
+- [ ] 管理者向けドキュメントの構成（全システム統合で1つ）
+  - [ ] インストールから起動までの手順確認 :computer:
+  - [ ] インストール方法 :writing_hand:
+  - [ ] 起動方法 :writing_hand:
+  - [ ] 起動できない場合 :writing_hand:
+  - [ ] 終了方法 :writing_hand:
+  - [ ] 分かっている不具合 :writing_hand:
+- [ ] 利用者向けドキュメントの作業（代表的なシステム1つ）
+  - [ ] 構成の検討 :thinking:
+  - [ ] スクリーンショットの保存と整理 :computer:
+  - [ ] 概要 :writing_hand:
+  - [ ] 使用できる機能 :writing_hand:
+  - [ ] 起動画面 :writing_hand:
+  - [ ] 一覧表示 :writing_hand:
+  - [ ] 詳細表示 :writing_hand:
+  - [ ] データ追加 :writing_hand:
+  - [ ] データ削除 :writing_hand:
+  - [ ] データ編集 :writing_hand:
+- [ ] 提出 :tada:
+  - [ ] ソースコードと仕様書のGitHubリポジトリへの登録 :computer:
+  - [ ] レポートにGitHubのURLと授業外技術の説明を記載して提出 :writing_hand:
