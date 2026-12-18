@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>武器一覧 - スプラトゥーン3</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">トップへ戻る</a>
+    <a href="/monsters">モンスター一覧</a>
+    <a href="/weapons">武器一覧</a>
+    <a href="/quests">クエスト一覧</a>
+  </nav>
+
+  <h1>スプラトゥーン3 武器一覧</h1>
+  <a href="/weapons/create" class="btn">新規武器追加</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>ブキ名</th>
+        <th>ブキ種</th>
+        <th>サブウェポン</th>
+        <th>スペシャルウェポン</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (let weapon of weapons) { %>
+        <tr>
+          <td><%= weapon.id %></td>
+          <td><a href="/weapons/<%= weapon.id %>"><%= weapon.name %></a></td>
+          <td><%= weapon.category %></td>
+          <td><%= weapon.sub %></td>
+          <td><%= weapon.special %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>
+

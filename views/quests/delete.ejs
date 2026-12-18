@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= quest.name %> の削除確認 - モンスト</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>クエスト削除確認</h1>
+  <p>以下のクエストデータを削除してもよろしいですか？</p>
+
+  <table>
+    <tr><th>ID</th><td><%= quest.id %></td></tr>
+    <tr><th>クエスト名</th><td><%= quest.name %></td></tr>
+    <tr><th>ボスモンスター</th><td><%= quest.boss %></td></tr>
+  </table>
+
+  <form action="/quests/delete/<%= quest.id %>" method="POST">
+    <button type="submit" class="btn btn-delete">削除を実行する</button>
+    <a href="/quests/<%= quest.id %>" class="btn btn-secondary">キャンセル</a>
+  </form>
+</body>
+</html>

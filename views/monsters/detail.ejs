@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= monster.name %> の詳細 - モンハンワイルズ</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>モンスター詳細：<%= monster.name %></h1>
+
+  <table>
+    <tr><th>ID</th><td><%= monster.id %></td></tr>
+    <tr><th>モンスター名</th><td><%= monster.name %></td></tr>
+    <tr><th>種族</th><td><%= monster.species %></td></tr>
+    <tr><th>主な攻撃属性</th><td><%= monster.element %></td></tr>
+    <tr><th>弱点属性</th><td><%= monster.weakness %></td></tr>
+    <tr><th>主な生息地</th><td><%= monster.habitat %></td></tr>
+  </table>
+
+  <div>
+    <a href="/monsters/edit/<%= monster.id %>" class="btn btn-edit">編集</a>
+    <a href="/monsters/delete/<%= monster.id %>" class="btn btn-delete">削除</a>
+    <a href="/monsters" class="btn btn-secondary">一覧へ戻る</a>
+  </div>
+</body>
+</html>

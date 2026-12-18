@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>破界の星墓 クエスト一覧 - モンスト</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">トップへ戻る</a>
+    <a href="/monsters">モンスター一覧</a>
+    <a href="/weapons">武器一覧</a>
+    <a href="/quests">クエスト一覧</a>
+  </nav>
+
+  <h1>モンスターストライク 破界の星墓 クエスト一覧</h1>
+  <a href="/quests/create" class="btn">新規クエスト追加</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>クエスト名</th>
+        <th>属性</th>
+        <th>ボス</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (let quest of quests) { %>
+        <tr>
+          <td><%= quest.id %></td>
+          <td><a href="/quests/<%= quest.id %>"><%= quest.name %></a></td>
+          <td><%= quest.element %></td>
+          <td><%= quest.boss %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>

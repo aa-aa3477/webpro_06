@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= quest.name %> の編集 - モンスト</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>クエスト編集：<%= quest.name %></h1>
+
+  <form action="/quests/update/<%= quest.id %>" method="POST">
+    <div>
+      <label for="name">クエスト名</label>
+      <input type="text" id="name" name="name" value="<%= quest.name %>" required>
+    </div>
+    <div>
+      <label for="element">クエスト属性</label>
+      <input type="text" id="element" name="element" value="<%= quest.element %>" required>
+    </div>
+    <div>
+      <label for="boss">ボスモンスター</label>
+      <input type="text" id="boss" name="boss" value="<%= quest.boss %>" required>
+    </div>
+    <div>
+      <label for="gimmick">主要ギミック</label>
+      <input type="text" id="gimmick" name="gimmick" value="<%= quest.gimmick %>" required>
+    </div>
+    <div>
+      <label for="recommended">主な適正キャラクター</label>
+      <input type="text" id="recommended" name="recommended" value="<%= quest.recommended %>" required>
+    </div>
+    <button type="submit" class="btn btn-edit">更新</button>
+    <a href="/quests/<%= quest.id %>" class="btn btn-secondary">詳細へ戻る</a>
+  </form>
+</body>
+</html>

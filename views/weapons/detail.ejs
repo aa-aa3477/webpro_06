@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= weapon.name %> の詳細 - スプラトゥーン3</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>武器詳細：<%= weapon.name %></h1>
+
+  <table>
+    <tr><th>ID</th><td><%= weapon.id %></td></tr>
+    <tr><th>ブキ名</th><td><%= weapon.name %></td></tr>
+    <tr><th>ブキ種</th><td><%= weapon.category %></td></tr>
+    <tr><th>サブウェポン</th><td><%= weapon.sub %></td></tr>
+    <tr><th>スペシャルウェポン</th><td><%= weapon.special %></td></tr>
+    <tr><th>スペシャル必要ポイント</th><td><%= weapon.points %> pt</td></tr>
+  </table>
+
+  <div>
+    <a href="/weapons/edit/<%= weapon.id %>" class="btn btn-edit">編集</a>
+    <a href="/weapons/delete/<%= weapon.id %>" class="btn btn-delete">削除</a>
+    <a href="/weapons" class="btn btn-secondary">一覧へ戻る</a>
+  </div>
+</body>
+</html>

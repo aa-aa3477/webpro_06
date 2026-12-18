@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= quest.name %> の詳細 - モンスト</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>クエスト詳細：<%= quest.name %></h1>
+
+  <table>
+    <tr><th>ID</th><td><%= quest.id %></td></tr>
+    <tr><th>クエスト名</th><td><%= quest.name %></td></tr>
+    <tr><th>クエスト属性</th><td><%= quest.element %></td></tr>
+    <tr><th>ボスモンスター</th><td><%= quest.boss %></td></tr>
+    <tr><th>主要ギミック</th><td><%= quest.gimmick %></td></tr>
+    <tr><th>主な適正キャラクター</th><td><%= quest.recommended %></td></tr>
+  </table>
+
+  <div>
+    <a href="/quests/edit/<%= quest.id %>" class="btn btn-edit">編集</a>
+    <a href="/quests/delete/<%= quest.id %>" class="btn btn-delete">削除</a>
+    <a href="/quests" class="btn btn-secondary">一覧へ戻る</a>
+  </div>
+</body>
+</html>

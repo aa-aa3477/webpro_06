@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= monster.name %> の編集 - モンハンワイルズ</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>モンスター編集：<%= monster.name %></h1>
+
+  <form action="/monsters/update/<%= monster.id %>" method="POST">
+    <div>
+      <label for="name">モンスター名</label>
+      <input type="text" id="name" name="name" value="<%= monster.name %>" required>
+    </div>
+    <div>
+      <label for="species">種族</label>
+      <input type="text" id="species" name="species" value="<%= monster.species %>" required>
+    </div>
+    <div>
+      <label for="element">主な攻撃属性</label>
+      <input type="text" id="element" name="element" value="<%= monster.element %>" required>
+    </div>
+    <div>
+      <label for="weakness">弱点属性</label>
+      <input type="text" id="weakness" name="weakness" value="<%= monster.weakness %>" required>
+    </div>
+    <div>
+      <label for="habitat">主な生息地</label>
+      <input type="text" id="habitat" name="habitat" value="<%= monster.habitat %>" required>
+    </div>
+    <button type="submit" class="btn btn-edit">更新</button>
+    <a href="/monsters/<%= monster.id %>" class="btn btn-secondary">詳細へ戻る</a>
+  </form>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>モンスター一覧 - モンハンワイルズ</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">トップへ戻る</a>
+    <a href="/monsters">モンスター一覧</a>
+    <a href="/weapons">武器一覧</a>
+    <a href="/quests">クエスト一覧</a>
+  </nav>
+
+  <h1>モンスターハンターワイルズ モンスター一覧</h1>
+  <a href="/monsters/create" class="btn">新規モンスター追加</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>モンスター名</th>
+        <th>種族</th>
+        <th>弱点属性</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (let monster of monsters) { %>
+        <tr>
+          <td><%= monster.id %></td>
+          <td><a href="/monsters/<%= monster.id %>"><%= monster.name %></a></td>
+          <td><%= monster.species %></td>
+          <td><%= monster.weakness %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>

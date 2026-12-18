@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>クエスト新規追加 - モンスト</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>クエスト新規追加</h1>
+
+  <form action="/quests" method="POST">
+    <div>
+      <label for="name">クエスト名</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+    <div>
+      <label for="element">クエスト属性</label>
+      <input type="text" id="element" name="element" required>
+    </div>
+    <div>
+      <label for="boss">ボスモンスター</label>
+      <input type="text" id="boss" name="boss" required>
+    </div>
+    <div>
+      <label for="gimmick">主要ギミック</label>
+      <input type="text" id="gimmick" name="gimmick" required>
+    </div>
+    <div>
+      <label for="recommended">主な適正キャラクター</label>
+      <input type="text" id="recommended" name="recommended" required>
+    </div>
+    <button type="submit" class="btn">登録</button>
+    <a href="/quests" class="btn btn-secondary">キャンセル</a>
+  </form>
+</body>
+</html>

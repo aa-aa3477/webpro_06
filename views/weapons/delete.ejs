@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= weapon.name %> の削除確認 - スプラトゥーン3</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>武器削除確認</h1>
+  <p>以下の武器データを削除してもよろしいですか？</p>
+
+  <table>
+    <tr><th>ID</th><td><%= weapon.id %></td></tr>
+    <tr><th>ブキ名</th><td><%= weapon.name %></td></tr>
+    <tr><th>ブキ種</th><td><%= weapon.category %></td></tr>
+  </table>
+
+  <form action="/weapons/delete/<%= weapon.id %>" method="POST">
+    <button type="submit" class="btn btn-delete">削除を実行する</button>
+    <a href="/weapons/<%= weapon.id %>" class="btn btn-secondary">キャンセル</a>
+  </form>
+</body>
+</html>

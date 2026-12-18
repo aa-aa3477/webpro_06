@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= monster.name %> の削除確認 - モンハンワイルズ</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>モンスター削除確認</h1>
+  <p>以下のモンスターデータを削除してもよろしいですか？</p>
+
+  <table>
+    <tr><th>ID</th><td><%= monster.id %></td></tr>
+    <tr><th>モンスター名</th><td><%= monster.name %></td></tr>
+    <tr><th>種族</th><td><%= monster.species %></td></tr>
+  </table>
+
+  <form action="/monsters/delete/<%= monster.id %>" method="POST">
+    <button type="submit" class="btn btn-delete">削除を実行する</button>
+    <a href="/monsters/<%= monster.id %>" class="btn btn-secondary">キャンセル</a>
+  </form>
+</body>
+</html>

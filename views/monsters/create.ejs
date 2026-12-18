@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>モンスター新規追加 - モンハンワイルズ</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>モンスター新規追加</h1>
+
+  <form action="/monsters" method="POST">
+    <div>
+      <label for="name">モンスター名</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+    <div>
+      <label for="species">種族</label>
+      <input type="text" id="species" name="species" required>
+    </div>
+    <div>
+      <label for="element">主な攻撃属性</label>
+      <input type="text" id="element" name="element" required>
+    </div>
+    <div>
+      <label for="weakness">弱点属性</label>
+      <input type="text" id="weakness" name="weakness" required>
+    </div>
+    <div>
+      <label for="habitat">主な生息地</label>
+      <input type="text" id="habitat" name="habitat" required>
+    </div>
+    <button type="submit" class="btn">登録</button>
+    <a href="/monsters" class="btn btn-secondary">キャンセル</a>
+  </form>
+</body>
+</html>

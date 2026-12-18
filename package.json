@@ -1,5 +1,5 @@
 {
-  "name": "node-http-server",
+  "name": "http-server",
   "version": "1.0.0",
   "description": "Node.js example server starter project",
   "main": "src/index.js",
@@ -10,5 +10,16 @@
     "ejs": "^3.1.10",
     "express": "^4.22.3"
   },
-  "keywords": []
+  "keywords": [],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aa-aa3477/webpro_06.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aa-aa3477/webpro_06/issues"
+  },
+  "homepage": "https://github.com/aa-aa3477/webpro_06#readme"
 }
