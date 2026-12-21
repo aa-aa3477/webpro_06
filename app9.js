@@ -1,12 +1,12 @@
 "use strict";
 
-const express = require("express");
+const express = require('express');
+const path = require('path');
 const app = express();
-const PORT = 8080;
 
-app.set("view engine", "ejs");
+app.set('view engine', 'ejs');
+app.use("/public", express.static(path.join(__dirname + "/public")));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static("public"));
 
 // ==========================================
 // 1. 初期データ定義（変数内に記録）
@@ -174,44 +174,59 @@ let quests = [
 ];
 
 
-// ID自動採番用ヘルパー関数
+// 最大のIDを探して +1 した値を返す
 function getNextId(list) {
-  if (list.length === 0) return 1;
-  return Math.max(...list.map(item => item.id)) + 1;
+  let maxId = 0;
+  for (let item of list) {
+    if (item.id > maxId) {
+      maxId = item.id;
+    }
+  }
+  return maxId + 1;
 }
 
-// ==========================================
-// トップページ（ポータル）
-// ==========================================
+// IDに一致するデータの配列位置（添字）を返す．見つからない場合は -1
+function findIndexById(list, id) {
+  let index = -1;
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].id == id) {
+      index = i;
+    }
+  }
+  return index;
+}
+
+// ==================================================
+// トップページ
+// ==================================================
 app.get("/", (req, res) => {
-  res.render("index");
+  res.render('index');
 });
 
-// ==========================================
-// システム1：モンハンワイルズ モンスター一覧 (/monsters)
-// ==========================================
-
-// 一覧表示
+// ==================================================
+// モンスターハンターワイルズ モンスター一覧 (/monsters)
+// ==================================================
 app.get("/monsters", (req, res) => {
-  res.render("monsters/index", { monsters: monsters });
+  res.render('monsters/index', { monsters: monsters });
 });
 
-// 追加画面表示（※ /:id より先に定義すること）
+// 順序注意：/:id より前に記述する
 app.get("/monsters/create", (req, res) => {
-  res.render("monsters/create");
+  res.render('monsters/create');
 });
 
-// 詳細表示
 app.get("/monsters/:id", (req, res) => {
   const id = Number(req.params.id);
-  const monster = monsters.find(m => m.id === id);
-  if (!monster) return res.status(404).send("データが見つかりません");
-  res.render("monsters/detail", { monster: monster });
+  const index = findIndexById(monsters, id);
+  if (index >= 0) {
+    res.render('monsters/detail', { monster: monsters[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ追加登録
 app.post("/monsters", (req, res) => {
-  const newItem = {
+  const newMonster = {
     id: getNextId(monsters),
     name: req.body.name,
     species: req.body.species,
@@ -219,71 +234,79 @@ app.post("/monsters", (req, res) => {
     weakness: req.body.weakness,
     habitat: req.body.habitat
   };
-  monsters.push(newItem);
-  res.redirect("/monsters");
+  monsters.push(newMonster);
+  res.redirect('/monsters');
 });
 
-// 編集画面表示
 app.get("/monsters/edit/:id", (req, res) => {
   const id = Number(req.params.id);
-  const monster = monsters.find(m => m.id === id);
-  if (!monster) return res.status(404).send("データが見つかりません");
-  res.render("monsters/edit", { monster: monster });
+  const index = findIndexById(monsters, id);
+  if (index >= 0) {
+    res.render('monsters/edit', { monster: monsters[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ更新登録
 app.post("/monsters/update/:id", (req, res) => {
   const id = Number(req.params.id);
-  const monster = monsters.find(m => m.id === id);
-  if (!monster) return res.status(404).send("データが見つかりません");
-  monster.name = req.body.name;
-  monster.species = req.body.species;
-  monster.element = req.body.element;
-  monster.weakness = req.body.weakness;
-  monster.habitat = req.body.habitat;
-  res.redirect("/monsters");
+  const index = findIndexById(monsters, id);
+  if (index >= 0) {
+    monsters[index].name = req.body.name;
+    monsters[index].species = req.body.species;
+    monsters[index].element = req.body.element;
+    monsters[index].weakness = req.body.weakness;
+    monsters[index].habitat = req.body.habitat;
+    res.redirect('/monsters');
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// 削除画面表示
 app.get("/monsters/delete/:id", (req, res) => {
   const id = Number(req.params.id);
-  const monster = monsters.find(m => m.id === id);
-  if (!monster) return res.status(404).send("データが見つかりません");
-  res.render("monsters/delete", { monster: monster });
+  const index = findIndexById(monsters, id);
+  if (index >= 0) {
+    res.render('monsters/delete', { monster: monsters[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ削除実行
 app.post("/monsters/delete/:id", (req, res) => {
   const id = Number(req.params.id);
-  monsters = monsters.filter(m => m.id !== id);
-  res.redirect("/monsters");
+  const index = findIndexById(monsters, id);
+  if (index >= 0) {
+    monsters.splice(index, 1);
+    res.redirect('/monsters');
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// ==========================================
-// システム2：スプラトゥーン3 武器一覧 (/weapons)
-// ==========================================
-
-// 一覧表示
+// ==================================================
+// スプラトゥーン3 武器一覧 (/weapons)
+// ==================================================
 app.get("/weapons", (req, res) => {
-  res.render("weapons/index", { weapons: weapons });
+  res.render('weapons/index', { weapons: weapons });
 });
 
-// 追加画面表示
 app.get("/weapons/create", (req, res) => {
-  res.render("weapons/create");
+  res.render('weapons/create');
 });
 
-// 詳細表示
 app.get("/weapons/:id", (req, res) => {
   const id = Number(req.params.id);
-  const weapon = weapons.find(w => w.id === id);
-  if (!weapon) return res.status(404).send("データが見つかりません");
-  res.render("weapons/detail", { weapon: weapon });
+  const index = findIndexById(weapons, id);
+  if (index >= 0) {
+    res.render('weapons/detail', { weapon: weapons[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ追加登録
 app.post("/weapons", (req, res) => {
-  const newItem = {
+  const newWeapon = {
     id: getNextId(weapons),
     name: req.body.name,
     category: req.body.category,
@@ -291,71 +314,79 @@ app.post("/weapons", (req, res) => {
     special: req.body.special,
     points: Number(req.body.points)
   };
-  weapons.push(newItem);
-  res.redirect("/weapons");
+  weapons.push(newWeapon);
+  res.redirect('/weapons');
 });
 
-// 編集画面表示
 app.get("/weapons/edit/:id", (req, res) => {
   const id = Number(req.params.id);
-  const weapon = weapons.find(w => w.id === id);
-  if (!weapon) return res.status(404).send("データが見つかりません");
-  res.render("weapons/edit", { weapon: weapon });
+  const index = findIndexById(weapons, id);
+  if (index >= 0) {
+    res.render('weapons/edit', { weapon: weapons[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ更新登録
 app.post("/weapons/update/:id", (req, res) => {
   const id = Number(req.params.id);
-  const weapon = weapons.find(w => w.id === id);
-  if (!weapon) return res.status(404).send("データが見つかりません");
-  weapon.name = req.body.name;
-  weapon.category = req.body.category;
-  weapon.sub = req.body.sub;
-  weapon.special = req.body.special;
-  weapon.points = Number(req.body.points);
-  res.redirect("/weapons");
+  const index = findIndexById(weapons, id);
+  if (index >= 0) {
+    weapons[index].name = req.body.name;
+    weapons[index].category = req.body.category;
+    weapons[index].sub = req.body.sub;
+    weapons[index].special = req.body.special;
+    weapons[index].points = Number(req.body.points);
+    res.redirect('/weapons');
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// 削除画面表示
 app.get("/weapons/delete/:id", (req, res) => {
   const id = Number(req.params.id);
-  const weapon = weapons.find(w => w.id === id);
-  if (!weapon) return res.status(404).send("データが見つかりません");
-  res.render("weapons/delete", { weapon: weapon });
+  const index = findIndexById(weapons, id);
+  if (index >= 0) {
+    res.render('weapons/delete', { weapon: weapons[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ削除実行
 app.post("/weapons/delete/:id", (req, res) => {
   const id = Number(req.params.id);
-  weapons = weapons.filter(w => w.id !== id);
-  res.redirect("/weapons");
+  const index = findIndexById(weapons, id);
+  if (index >= 0) {
+    weapons.splice(index, 1);
+    res.redirect('/weapons');
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// ==========================================
-// システム3：モンスト 破界の星墓 クエスト一覧 (/quests)
-// ==========================================
-
-// 一覧表示
+// ==================================================
+// モンスターストライク 破界の星墓 クエスト一覧 (/quests)
+// ==================================================
 app.get("/quests", (req, res) => {
-  res.render("quests/index", { quests: quests });
+  res.render('quests/index', { quests: quests });
 });
 
-// 追加画面表示
 app.get("/quests/create", (req, res) => {
-  res.render("quests/create");
+  res.render('quests/create');
 });
 
-// 詳細表示
 app.get("/quests/:id", (req, res) => {
   const id = Number(req.params.id);
-  const quest = quests.find(q => q.id === id);
-  if (!quest) return res.status(404).send("データが見つかりません");
-  res.render("quests/detail", { quest: quest });
+  const index = findIndexById(quests, id);
+  if (index >= 0) {
+    res.render('quests/detail', { quest: quests[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ追加登録
 app.post("/quests", (req, res) => {
-  const newItem = {
+  const newQuest = {
     id: getNextId(quests),
     name: req.body.name,
     element: req.body.element,
@@ -363,46 +394,60 @@ app.post("/quests", (req, res) => {
     gimmick: req.body.gimmick,
     recommended: req.body.recommended
   };
-  quests.push(newItem);
-  res.redirect("/quests");
+  quests.push(newQuest);
+  res.redirect('/quests');
 });
 
-// 編集画面表示
 app.get("/quests/edit/:id", (req, res) => {
   const id = Number(req.params.id);
-  const quest = quests.find(q => q.id === id);
-  if (!quest) return res.status(404).send("データが見つかりません");
-  res.render("quests/edit", { quest: quest });
+  const index = findIndexById(quests, id);
+  if (index >= 0) {
+    res.render('quests/edit', { quest: quests[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ更新登録
 app.post("/quests/update/:id", (req, res) => {
   const id = Number(req.params.id);
-  const quest = quests.find(q => q.id === id);
-  if (!quest) return res.status(404).send("データが見つかりません");
-  quest.name = req.body.name;
-  quest.element = req.body.element;
-  quest.boss = req.body.boss;
-  quest.gimmick = req.body.gimmick;
-  quest.recommended = req.body.recommended;
-  res.redirect("/quests");
+  const index = findIndexById(quests, id);
+  if (index >= 0) {
+    quests[index].name = req.body.name;
+    quests[index].element = req.body.element;
+    quests[index].boss = req.body.boss;
+    quests[index].gimmick = req.body.gimmick;
+    quests[index].recommended = req.body.recommended;
+    res.redirect('/quests');
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// 削除画面表示
 app.get("/quests/delete/:id", (req, res) => {
   const id = Number(req.params.id);
-  const quest = quests.find(q => q.id === id);
-  if (!quest) return res.status(404).send("データが見つかりません");
-  res.render("quests/delete", { quest: quest });
+  const index = findIndexById(quests, id);
+  if (index >= 0) {
+    res.render('quests/delete', { quest: quests[index] });
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-// データ削除実行
 app.post("/quests/delete/:id", (req, res) => {
   const id = Number(req.params.id);
-  quests = quests.filter(q => q.id !== id);
-  res.redirect("/quests");
+  const index = findIndexById(quests, id);
+  if (index >= 0) {
+    quests.splice(index, 1);
+    res.redirect('/quests');
+  } else {
+    res.status(404).send('データが見つかりません');
+  }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}/`);
+// 未定義URL向けの404応答
+app.use(function(req, res, next) {
+  res.status(404).send('ページが見つかりません');
 });
+
+const port = 8080;
+app.listen(port, () => console.log("Server running at http://localhost:" + port + "/"));
